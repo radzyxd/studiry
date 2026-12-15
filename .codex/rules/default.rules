@@ -1,0 +1,150 @@
+# Studiry | PROPOSED, INACTIVE. Every directive is a comment.
+# Strip the "#| " marker in a temporary copy for execpolicy checks only.
+# See docs/AGENT-HARNESS.md for coverage and approval boundaries.
+
+#| prefix_rule(
+#|     pattern = ["git", "push", ["-f", "--force", "--force-with-lease", "--mirror"]],
+#|     decision = "forbidden",
+#|     justification = "Studiry forbids force pushes. Reconcile history and use a reviewed push.",
+#|     match = ["git push --force origin main", "git push -f", "git push --force-with-lease"],
+#|     not_match = ["git push origin main"],
+#| )
+#| prefix_rule(
+#|     pattern = ["git", "push", "origin", ["-f", "--force", "--force-with-lease", "--mirror"]],
+#|     decision = "forbidden",
+#|     justification = "Force pushes to origin are prohibited. Reconcile the branch first.",
+#|     match = ["git push origin --force main", "git push origin -f develop"],
+#|     not_match = ["git push origin --delete docs/old"],
+#| )
+#| prefix_rule(
+#|     pattern = ["git", "push"],
+#|     decision = "prompt",
+#|     justification = "Review the remote and refspecs, including branch deletions. Reject any forced update.",
+#|     match = ["git push --delete origin docs/old", "git push origin :refs/heads/docs/old", "git push origin main"],
+#|     not_match = ["git fetch origin"],
+#| )
+#| prefix_rule(
+#|     pattern = ["git", ["rebase", "clean", "restore", "filter-branch"]],
+#|     decision = "prompt",
+#|     justification = "Review history changes and potential loss of local work.",
+#|     match = ["git clean -fdx", "git rebase main", "git restore ."],
+#|     not_match = ["git status", "git diff --cached"],
+#| )
+#| prefix_rule(
+#|     pattern = ["git", "reset", ["--hard", "--merge"]],
+#|     decision = "prompt",
+#|     justification = "Confirm which local changes and revisions would be lost.",
+#|     match = ["git reset --hard HEAD~1"],
+#|     not_match = ["git reset --soft HEAD~1"],
+#| )
+#| prefix_rule(
+#|     pattern = ["git", "checkout", ["--", "-f", "--force", "-B"]],
+#|     decision = "prompt",
+#|     justification = "Check the paths or branch that checkout could replace.",
+#|     match = ["git checkout -- .", "git checkout -f main"],
+#|     not_match = ["git checkout main"],
+#| )
+#| prefix_rule(
+#|     pattern = ["git", "branch", ["-d", "-D", "--delete"]],
+#|     decision = "prompt",
+#|     justification = "Confirm the branch name and that its work is preserved.",
+#|     match = ["git branch -D docs/old"],
+#|     not_match = ["git branch -avv"],
+#| )
+#| prefix_rule(
+#|     pattern = ["git", "commit", "--amend"],
+#|     decision = "prompt",
+#|     justification = "Amending replaces the previous commit.",
+#|     match = ["git commit --amend --no-edit"],
+#|     not_match = ["git commit -m example"],
+#| )
+
+# Candidate database tools. A prefix cannot determine whether a migration loses data.
+#| prefix_rule(
+#|     pattern = ["dropdb"],
+#|     decision = "prompt",
+#|     justification = "Confirm database identity and recoverability before removal.",
+#|     match = ["dropdb studiry_example"],
+#|     not_match = ["createdb studiry_example"],
+#| )
+#| prefix_rule(
+#|     pattern = ["prisma", "migrate", ["reset", "dev", "deploy", "resolve"]],
+#|     decision = "prompt",
+#|     justification = "Check the target, migration contents and recovery plan.",
+#|     match = ["prisma migrate reset --force", "prisma migrate deploy"],
+#|     not_match = ["prisma migrate status"],
+#| )
+#| prefix_rule(
+#|     pattern = ["prisma", "db", ["push", "execute"]],
+#|     decision = "prompt",
+#|     justification = "Inspect schema replacement or direct database changes.",
+#|     match = ["prisma db push --force-reset"],
+#|     not_match = ["prisma db pull"],
+#| )
+#| prefix_rule(
+#|     pattern = [["npx", "pnpm", "yarn", "bunx"], "prisma", ["migrate", "db"], ["reset", "dev", "deploy", "resolve", "push", "execute"]],
+#|     decision = "prompt",
+#|     justification = "Review database mutations invoked through the package runner.",
+#|     match = ["npx prisma migrate reset", "pnpm prisma migrate deploy", "yarn prisma db push --accept-data-loss"],
+#|     not_match = ["npx prisma migrate status", "pnpm prisma validate"],
+#| )
+#| prefix_rule(
+#|     pattern = ["pnpm", "exec", "prisma", ["migrate", "db"], ["reset", "dev", "deploy", "resolve", "push", "execute"]],
+#|     decision = "prompt",
+#|     justification = "Review the target and reversibility of the Prisma operation.",
+#|     match = ["pnpm exec prisma migrate deploy", "pnpm exec prisma db execute --stdin"],
+#|     not_match = ["pnpm exec prisma migrate diff"],
+#| )
+
+#| prefix_rule(
+#|     pattern = ["docker", "volume", ["rm", "remove", "prune"]],
+#|     decision = "prompt",
+#|     justification = "Confirm the volume contents and recovery path before deletion.",
+#|     match = ["docker volume rm example", "docker volume prune -f"],
+#|     not_match = ["docker volume ls"],
+#| )
+#| prefix_rule(
+#|     pattern = ["docker", "compose", "down"],
+#|     decision = "prompt",
+#|     justification = "Check project scope and volume removal flags anywhere after down.",
+#|     match = ["docker compose down -v", "docker compose down --remove-orphans --volumes"],
+#|     not_match = ["docker compose ps"],
+#| )
+#| prefix_rule(
+#|     pattern = ["docker", "system", "prune"],
+#|     decision = "prompt",
+#|     justification = "Check for volume removal and resources shared with other projects.",
+#|     match = ["docker system prune -a --volumes"],
+#|     not_match = ["docker system df"],
+#| )
+
+#| prefix_rule(
+#|     pattern = ["gh", "release", ["create", "edit", "upload", "delete"]],
+#|     decision = "prompt",
+#|     justification = "Confirm the release, target revision and publication state.",
+#|     match = ["gh release create v0.0.1", "gh release edit v0.0.1 --draft=false"],
+#|     not_match = ["gh release view v0.0.1"],
+#| )
+#| prefix_rule(
+#|     pattern = ["gh", "pr", "merge"],
+#|     decision = "prompt",
+#|     justification = "Confirm the approved pull request and destination branch.",
+#|     match = ["gh pr merge 1"],
+#|     not_match = ["gh pr view 1"],
+#| )
+
+# Illustrative production prefixes pending selection of the deployment workflow.
+#| prefix_rule(
+#|     pattern = ["docker", "--context", ["prod", "production"], "compose", ["up", "down", "restart"]],
+#|     decision = "prompt",
+#|     justification = "Confirm the production context, intended changes and recovery plan.",
+#|     match = ["docker --context production compose up -d"],
+#|     not_match = ["docker --context production compose ps"],
+#| )
+#| prefix_rule(
+#|     pattern = [["npm", "pnpm", "yarn", "bun"], "run", ["deploy:prod", "deploy:production"]],
+#|     decision = "prompt",
+#|     justification = "Verify the production deployment target and explicit authorization.",
+#|     match = ["npm run deploy:production", "pnpm run deploy:prod"],
+#|     not_match = ["npm run build"],
+#| )
