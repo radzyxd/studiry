@@ -1,5 +1,7 @@
 # Studiry design brief
 
+English · [Русский](DESIGN.ru.md)
+
 **Status · Draft.** The brief establishes interface requirements. The final visual system and screens require separate founder approval.
 
 Design for a teacher moving between a daily schedule, a student's record and a payment entry. Use consistent type, spacing and interaction states so a teacher can identify the next lesson or an outstanding balance at a glance. Linear and Notion are references for hierarchy and restraint.

@@ -1,5 +1,7 @@
 # Studiry security requirements
 
+English · [Русский](SECURITY.ru.md)
+
 Verify each control when the corresponding workflow is introduced.
 
 | Boundary | Required control |
