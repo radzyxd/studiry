@@ -1,5 +1,7 @@
 # Studiry roadmap
 
+English · [Русский](ROADMAP.ru.md)
+
 Version numbers identify planned milestones. The founder can revise their scope and order. See [progress](docs/PROGRESS.md) for completed work and the [changelog](CHANGELOG.md) for release status.
 
 | Milestone | Scope |

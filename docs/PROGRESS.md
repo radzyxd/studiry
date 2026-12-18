@@ -1,10 +1,16 @@
 # Studiry progress
 
+English · [Русский](PROGRESS.ru.md)
+
+## 2026-12-18 · Bilingual project communication
+
+[D16](DECISIONS.md#d16-bilingual-project-communication) establishes the founder's voice for GitHub communications and requires English and Russian versions, with the appropriate editorial skills and mandatory code quality review. The README, roadmap, changelog, product requirements, architecture, data design, design brief, security requirements, decision log and progress now have paired Russian versions. The repository description, existing Issues and PRs were updated in both languages; eight repository topics and eleven roadmap milestones were configured. [Issue #5](https://github.com/radzyxd/studiry/issues/5) tracks the work. The documentation and GitHub maintenance changes are isolated from the active implementation. Both `main` and `develop` now require PRs and resolved review conversations, enforce protection for administrators, and block force pushes and deletion. No mandatory approving reviewer is configured while the project has no second reviewer. CI checks will become required once the relevant jobs exist. [Issue #6](https://github.com/radzyxd/studiry/issues/6) tracks CI, and [issue #7](https://github.com/radzyxd/studiry/issues/7) tracks the outstanding licensing decision. Verified 10 language pairs, 217 local links in the active checkout and 177 in the documentation branch; roadmap versions, decision IDs and README command blocks matched. Git whitespace checks passed.
+
 ## 2026-12-18 · GitHub maintenance
 
 The founder delegated ongoing GitHub operations to all Studiry agents under [D15](DECISIONS.md#d15-github-maintenance). The root instructions, Git workflow, milestone and release guidance now cover autonomous issue tracking, commits, PRs, integration into `develop` and `main`, and publishing verified releases. Existing milestone scope gates remain in effect. The repository is public, so agents must check what they publish.
 
-The GitHub workflow update is isolated from the local teacher-workspace implementation. The latter remains on its own working branch pending integration. All 58 local document links in the active checkout and 48 in the documentation branch resolved. Git whitespace checks passed.
+The GitHub workflow update is isolated from the local teacher-workspace implementation. The latter remains on its own working branch pending integration. All 58 local document links in the active checkout and 48 in the documentation branch resolved. Git whitespace checks passed. The agent merged [PR #2](https://github.com/radzyxd/studiry/pull/2) into `develop` and [PR #3](https://github.com/radzyxd/studiry/pull/3) into `main`. [Issue #1](https://github.com/radzyxd/studiry/issues/1) is closed. [Issue #4](https://github.com/radzyxd/studiry/issues/4) tracks integration of the first teacher journey.
 
 ## 2026-12-15 · v0.0.1 Project Foundation and agent harness
 

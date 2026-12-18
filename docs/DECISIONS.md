@@ -1,5 +1,7 @@
 # Studiry decision log
 
+English · [Русский](DECISIONS.ru.md)
+
 **Accepted** means the founder approved the decision. **Proposed** marks an option awaiting review. **TBD** marks an open question. When the founder decides, record the date, reason and new status.
 
 | ID | Status | Decision or question | Rationale or next review |
@@ -19,6 +21,7 @@
 | D13 | Accepted | The founder approved committing and pushing v0.0.1 and merging it into a new documentation branch. Changes to `main`, tags, GitHub Releases and work on v0.1.0 are outside this approval. | The agents chose `docs/v0.0.1` as the target, `origin/main` at `03dd5ca` as its base and `--no-ff` to preserve the merge from `docs/project-foundation` in history. 2026-12-15. |
 | D14 | Accepted | Start v0.1.0 Application Foundation with the teacher sign-in journey. The teacher signs in and lands in their own workspace. | On 2026-12-15 the founder approved the transition, then approved D08 and asked for a working implementation with verification using two synthetic teachers. |
 | D15 | Accepted | [Delegate ongoing GitHub maintenance](#d15-github-maintenance) to every Studiry agent, including commits, pushes, issues, PRs, merges into `main` and publication of GitHub Releases. | The founder granted full GitHub autonomy on 2026-12-18. Product milestone gates and the authorization boundaries in AGENTS.md still apply. |
+| D16 | Accepted | [Use the founder's voice and bilingual project communication](#d16-bilingual-project-communication), English first and Russian second, with mandatory editorial and code quality skills. | Founder instruction, 2026-12-18. Applies to every Studiry agent and all project-facing communication. |
 
 ## D08 Personal workspace access
 
@@ -43,13 +46,17 @@ Revisit separate memberships when a workspace needs multiple participants. Defer
 
 **Accepted on 2026-12-18.** The founder delegates GitHub management to every agent working on Studiry. This includes routine settings and tracking, branches, commits, pushes, pull requests, merging verified work into `develop` and `main`, version tags and GitHub Releases. Agents carry out these operations autonomously for approved work, keeping the founder informed through verified results. This updates the integration and release approvals in D04 and D13. The [Git workflow](rules/git-workflow.md) describes the checks and delivery sequence.
 
+## D16 Bilingual project communication
+
+**Accepted on 2026-12-18.** Public project communications speak on the founder's behalf. English is the primary language, with a matching Russian version for human-facing documentation and GitHub content. Every agent applies `humanizer` to English prose, `humanizer-ru` to Russian prose and `anti-ai-slop` to code tasks and reviews. Keep factual authorship and verification evidence accurate. The [language and founder voice rules](../AGENTS.md#language-and-founder-voice) define the format.
+
 ## GitHub configuration
 
 Agents maintain routine repository settings under D15. The configuration below describes the intended setup. Existing protection and access controls must be respected.
 
 | Setting | Intended configuration |
 | --- | --- |
-| Description | Studiry is a planned workspace for tutors to manage students, lessons, payments and personalized learning. |
+| Description | I’m building a workspace for tutors to manage students, lessons, payments and learning plans. / Разрабатываю рабочее пространство для репетиторов: ученики, занятия, оплата и планы обучения. |
 | Topics | `edtech`, `tutoring`, `education`, `saas`, `crm`, `typescript`, `nextjs`, `postgresql` |
 | Branch protection | Keep `main` as default. Protect `main` and, once created, `develop` against force pushes and deletion. Require pull requests for integration. Enable required CI checks after the corresponding jobs exist. Require an independent approval when a second reviewer is available. |
 | Issues | Use one issue per deliverable with scope, acceptance criteria and milestone. Use labels for bugs, enhancements, documentation and decisions awaiting the founder. |
