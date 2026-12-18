@@ -18,4 +18,4 @@ Version numbers identify planned milestones. The founder can revise their scope 
 
 Dashboard summaries depend on student, lesson and payment records. **TBD** — when to introduce each widget and personalized recommendations.
 
-**Approval gate.** Stop after each milestone. The founder must explicitly authorize the next stage. A release, push or merge also requires separate explicit authorization under [AGENTS.md](AGENTS.md).
+**Approval gate.** Stop after each milestone. The founder must explicitly authorize the next stage. Agents manage integration into `develop` and `main`, version tags and GitHub Releases for approved work under the [standing GitHub authorization](AGENTS.md#github-ownership).

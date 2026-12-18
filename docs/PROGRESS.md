@@ -1,5 +1,11 @@
 # Studiry progress
 
+## 2026-12-18 · GitHub maintenance
+
+The founder delegated ongoing GitHub operations to all Studiry agents under [D15](DECISIONS.md#d15-github-maintenance). The root instructions, Git workflow, milestone and release guidance now cover autonomous issue tracking, commits, PRs, integration into `develop` and `main`, and publishing verified releases. Existing milestone scope gates remain in effect. The repository is public, so agents must check what they publish.
+
+The GitHub workflow update is isolated from the local teacher-workspace implementation. The latter remains on its own working branch pending integration. All 58 local document links in the active checkout and 48 in the documentation branch resolved. Git whitespace checks passed.
+
 ## 2026-12-15 · v0.0.1 Project Foundation and agent harness
 
 The foundation covers the product brief, roadmap, architecture, data ownership, interface requirements and security controls. The agent harness adds [task-based routing](../AGENTS.md#select-context-by-task), [eight sets of rules](../RULES.md), six repository skills and [evaluation scenarios](AGENT-HARNESS.md). The proposed command policy is inactive.
