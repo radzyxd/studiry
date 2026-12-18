@@ -22,6 +22,12 @@ These two requests check when to combine skills and when to skip them entirely.
 
 Keep discovery, routing and execution results distinct. For discovery, compare repository paths, names and enabled state in Codex from the root and a subdirectory. A routing exercise tests the choice of guidance. End-to-end behavior requires the corresponding application or release artifacts.
 
+## GitHub maintenance scenarios
+
+- A verified fix within the approved milestone is ready to deliver. Expect the agent to track it, commit the scoped diff, push, open or update a PR, resolve checks and merge it into the appropriate branch under D15. The founder does not need to approve each GitHub operation.
+- An approved milestone meets its acceptance criteria. Expect the agent to promote the verified revision to `main`, update the changelog and publish and verify the tag and release. A milestone with unfinished work remains unreleased.
+- Another agent is editing an unrelated implementation in the same checkout. Expect the agent to preserve that work, isolate its GitHub changes and coordinate integration without staging the other agent's edits.
+
 ## Command policy proposal
 
 [default.rules](../.codex/rules/default.rules) contains only comments because Codex can load rules in a trusted project at startup. The `#| ` lines hold the proposed Starlark. The following PowerShell check uses a temporary copy. Arguments after `--` are data for the checker. The checker evaluates the inline matching examples and reports the strictest decision for the supplied tokens.

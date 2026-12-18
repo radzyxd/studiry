@@ -1,14 +1,21 @@
 # Studiry agent instructions
 
-**Current scope · v0.0.1** permits repository preparation, documentation and the agent harness only. Defer application scaffolding, dependency installation, database creation, authentication, UI and external integrations. The foundation commit and any change to Codex permissions or policy activation require founder approval.
+**Current scope · v0.1.0** covers the [first teacher journey](docs/DECISIONS.md#d08-personal-workspace-access). A teacher signs in, opens a personal workspace and can rename it. Use a local test database and synthetic teachers for verification. The founder approved this scenario and its implementation. The rest of D05, additional roles, external services and changes to Codex permissions or policy activation still require approval.
 
 ## Authority
 
 - Inspect relevant files and Git state. Define observable success criteria and a short plan proportional to the task. Preserve user edits and existing behavior. Choose routine implementation details independently within scope.
-- Obtain explicit founder approval before advancing a [milestone](ROADMAP.md), making significant product, design or architectural decisions, changing the agreed stack, adding infrastructure, performing irreversible operations, rewriting history, deleting existing files or branches, merging, pushing, publishing or deploying. Explain the impact. Never force-push.
+- The founder delegates ongoing management of `radzyxd/studiry` to every agent. Follow the [Git workflow](docs/rules/git-workflow.md) without requesting approval for routine repository operations, including commits, pushes, issue and project maintenance, merges into `develop` and `main`, tags and GitHub Releases. This standing authorization applies at every approved milestone.
+- Obtain explicit founder approval before advancing a [milestone](ROADMAP.md), making significant product, design or architectural decisions, changing the agreed stack, adding infrastructure, deploying, changing repository visibility or access permissions, or performing destructive operations such as rewriting history or deleting existing files, branches, repositories or release history. Explain the impact. Never force-push or bypass branch protection.
 - Record significant decisions in [DECISIONS.md](docs/DECISIONS.md). Draft, Proposed and TBD items confer no approval. Selecting a skill grants no additional authority.
 - Keep secrets and real student data out of the repository. Enforce teacher isolation and authorization on the server. Keep core teaching workflows usable without AI.
 - Communicate with the founder in Russian. Write code, identifiers, technical docs, README and commits in English.
+
+## GitHub ownership
+
+Every agent owns the GitHub follow-through for work it performs. For project changes, check the repository and relevant Issues, Pull Requests and CI at the start. Reuse an existing issue or create one for a deliverable that needs tracking. Keep the issue, branch, PR and milestone status accurate as the work progresses.
+
+After verification, commit the scoped changes, push the branch, open or update its PR, resolve review findings and failed checks, and merge when the destination branch is ready. Integrate completed tasks into `develop` and promote release-ready changes to `main`. Publish and verify the corresponding GitHub Release when an approved milestone is complete. If another agent owns pending changes, coordinate through the existing branch and issue; keep unowned work out of the commit. Honor read-only requests. Report actual GitHub links, check results and any blocker to delivery.
 
 ## Select context by task
 
@@ -42,4 +49,4 @@ Check the description against the actual result. Write in Studiry's voice, use c
 
 ## Finish
 
-For changes, run safe local checks, fix regressions you cause and rerun affected checks autonomously. Review the diff and update affected docs and [progress](docs/PROGRESS.md). Report the result, files, checks actually run, failures or gaps, open issues and next step. Stop at the approved milestone.
+For changes, run safe local checks, fix regressions you cause and rerun affected checks autonomously. Review the diff and update affected docs and [progress](docs/PROGRESS.md). Complete the applicable [GitHub workflow](#github-ownership) before reporting the result. Include the files, checks actually run, failures or gaps, issue and PR links, release status and next step. Stop at the approved milestone.
