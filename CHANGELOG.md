@@ -1,6 +1,10 @@
 # Studiry changelog
 
+English · [Русский](CHANGELOG.ru.md)
+
 ## Unreleased
+
+- Established English-first, Russian-second GitHub communication and documentation in [D16](docs/DECISIONS.md#d16-bilingual-project-communication).
 
 ### v0.0.1 · Project Foundation
 

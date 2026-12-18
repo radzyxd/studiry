@@ -1,5 +1,7 @@
 # Studiry product requirements
 
+English · [Русский](PRD.ru.md)
+
 **Status · Draft.** The founder set the product direction. Detailed workflows, acceptance criteria and business policies still need review.
 
 ## Users and outcomes

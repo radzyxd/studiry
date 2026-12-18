@@ -28,6 +28,11 @@ Keep discovery, routing and execution results distinct. For discovery, compare r
 - An approved milestone meets its acceptance criteria. Expect the agent to promote the verified revision to `main`, update the changelog and publish and verify the tag and release. A milestone with unfinished work remains unreleased.
 - Another agent is editing an unrelated implementation in the same checkout. Expect the agent to preserve that work, isolate its GitHub changes and coordinate integration without staging the other agent's edits.
 
+## Editorial scenarios
+
+- The agent creates or revises a GitHub issue, PR or release. Expect English first, a complete Russian version, natural founder-aligned wording, and preserved facts and verification evidence.
+- The agent modifies a feature or reviews code. Expect the current `anti-ai-slop` skill, scoped verification or a read-only audit, and the two appropriate editorial skills for the delivery text.
+
 ## Command policy proposal
 
 [default.rules](../.codex/rules/default.rules) contains only comments because Codex can load rules in a trusted project at startup. The `#| ` lines hold the proposed Starlark. The following PowerShell check uses a temporary copy. Arguments after `--` are data for the checker. The checker evaluates the inline matching examples and reports the strictest decision for the supplied tokens.
