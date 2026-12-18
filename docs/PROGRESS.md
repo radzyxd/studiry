@@ -2,6 +2,12 @@
 
 English · [Русский](PROGRESS.ru.md)
 
+## 2026-12-18 · Windows desktop
+
+For [issue #10](https://github.com/radzyxd/studiry/issues/10), the Windows x64 build passed type checking and all five [desktop tests](../desktop/tests) with synthetic data. Coverage included both registration paths, invalid codes, duplicate email, per-subject defaults, a failed registration transaction, team isolation, permissions, exact totals and sign-in after restart. Light and dark layouts were checked at desktop and narrow widths with keyboard and pointer input.
+
+The [packaged app check](../desktop/smoke.ps1) launched the unsigned executable twice on Windows 10, registered a business owner, opened team finances, signed out and recovered the team after signing back in. The build remains local. CI and the web workspace are tracked separately.
+
 ## 2026-12-18 · Bilingual project communication
 
 [D16](DECISIONS.md#d16-bilingual-project-communication) establishes the founder's voice for GitHub communications and requires English and Russian versions, with the appropriate editorial skills and mandatory code quality review. The README, roadmap, changelog, product requirements, architecture, data design, design brief, security requirements, decision log and progress now have paired Russian versions. The repository description, existing Issues and PRs were updated in both languages; eight repository topics and eleven roadmap milestones were configured. [Issue #5](https://github.com/radzyxd/studiry/issues/5) tracks the work. The documentation and GitHub maintenance changes are isolated from the active implementation. Both `main` and `develop` now require PRs and resolved review conversations, enforce protection for administrators, and block force pushes and deletion. No mandatory approving reviewer is configured while the project has no second reviewer. CI checks will become required once the relevant jobs exist. [Issue #6](https://github.com/radzyxd/studiry/issues/6) tracks CI, and [issue #7](https://github.com/radzyxd/studiry/issues/7) tracks the outstanding licensing decision. Verified 10 language pairs, 217 local links in the active checkout and 177 in the documentation branch; roadmap versions, decision IDs and README command blocks matched. Git whitespace checks passed.
