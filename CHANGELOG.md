@@ -4,6 +4,8 @@ English · [Русский](CHANGELOG.ru.md)
 
 ## Unreleased
 
+- Added the offline Windows app with local sign-up, team invitations, per-subject teaching goals and a ruble journal. Administrators can see team totals and entries. Only the author can edit an entry.
+
 - Established English-first, Russian-second GitHub communication and documentation in [D16](docs/DECISIONS.md#d16-bilingual-project-communication).
 
 ### v0.0.1 · Project Foundation

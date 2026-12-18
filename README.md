@@ -6,7 +6,25 @@ English · [Русский](README.ru.md)
 
 I’m building Studiry for private tutors, teachers and small education organizations. Before a lesson, a teacher should be able to see what the student covered last time, check their homework and pick the next topic. The same workspace will track schedules and payments. Teachers will be able to do all of this without AI.
 
-**v0.1.0 · Application Foundation is in progress.** The project foundation and roadmap are on `main`. I approved the first teacher journey: sign in, open a personal workspace, rename it and sign out. The implementation is being prepared for integration in [issue #4](https://github.com/radzyxd/studiry/issues/4). The default branch currently contains project documentation and contributor guidance. The licensing model is still open.
+**v0.1.0 · Application Foundation is in progress.** The [Windows app](desktop) runs offline in Russian. The web workspace remains a [separate task](https://github.com/radzyxd/studiry/issues/4). The licensing model is still open.
+
+## Windows desktop
+
+Open `Studiry.exe` on Windows x64. Register as a tutor or business owner. Team creators receive an invitation code. To add a tutor, copy the code, sign out, then register another account under the same Windows profile. Choose the tutor role and join by code.
+
+The local database is at `%LOCALAPPDATA%\Studiry\Desktop\studiry.sqlite`. It stays there when you replace the executable. Anyone with direct access to the file can read its contents. Use synthetic data for testing. There is no cross-device sync or email recovery.
+
+Build from source on Windows x64 with Node.js 24.11 or later in the 24.x line and pnpm 11.25.0. The packaged app needs no separate runtime or database service. The smoke test uses PowerShell 7.4 or newer and an interactive Windows session.
+
+```sh
+cd desktop
+pnpm install --frozen-lockfile
+pnpm test
+pnpm build
+pnpm smoke
+```
+
+The unsigned executable is in `desktop/dist/windows/Studiry.exe`. See [desktop decisions](docs/DECISIONS.md#d17-windows-desktop) and [test results](docs/PROGRESS.md).
 
 ## Planned workflows
 

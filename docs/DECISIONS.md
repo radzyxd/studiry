@@ -22,6 +22,15 @@ English · [Русский](DECISIONS.ru.md)
 | D14 | Accepted | Start v0.1.0 Application Foundation with the teacher sign-in journey. The teacher signs in and lands in their own workspace. | On 2026-12-15 the founder approved the transition, then approved D08 and asked for a working implementation with verification using two synthetic teachers. |
 | D15 | Accepted | [Delegate ongoing GitHub maintenance](#d15-github-maintenance) to every Studiry agent, including commits, pushes, issues, PRs, merges into `main` and publication of GitHub Releases. | The founder granted full GitHub autonomy on 2026-12-18. Product milestone gates and the authorization boundaries in AGENTS.md still apply. |
 | D16 | Accepted | [Use the founder's voice and bilingual project communication](#d16-bilingual-project-communication), English first and Russian second, with mandatory editorial and code quality skills. | Founder instruction, 2026-12-18. Applies to every Studiry agent and all project-facing communication. |
+| D17 | Accepted | [Windows desktop](#d17-windows-desktop) with local accounts, teams and a cash journal. | Founder request and role clarifications, 2026-12-18. |
+
+## D17 Windows desktop
+
+The founder requested a portable app and delegated the technical choices. The [desktop package](../desktop) uses Electron, React, strict TypeScript and SQLite. D08 continues to govern the separate web workspace.
+
+Independent tutors and business owners create a team and become its administrator. Owners can teach in their own team. Invited tutors join by code. Everyone sees names and roles. Only the author and their team administrator can see subjects, goals, notes and journal entries. Only the author can edit these records. The administrator alone sees the invitation code after registration and can rename the team.
+
+The [main process](../desktop/main.ts) holds the signed-in identity in memory. The [service](../desktop/service.ts) validates commands, assigns roles and filters data before it reaches the interface. Passwords use salted scrypt. The [database](../desktop/database.ts) stores amounts in integer kopecks. Schema initialization and registration use transactions. A newer database version stops startup without a reset. Close the app before copying the database for backup.
 
 ## D08 Personal workspace access
 
